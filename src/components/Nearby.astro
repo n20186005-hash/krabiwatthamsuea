@@ -13,6 +13,7 @@ const { lang } = getI18n(Astro.url);
 const tripSlugs = ['krabi-town-nearby', 'emerald-pool-combination', 'hot-springs-combination', 'one-day-krabi-itinerary', 'from-ao-nang', 'from-railay'];
 const trips = tripSlugs.map((slug) => lang === 'en' ? extendedGuides[slug] : localizedExtendedGuides[lang as 'zh' | 'th']?.[slug]).filter(Boolean);
 const places = nearbySlugs.flatMap((slug) => getNearbyPlace(slug, lang)?.topic ?? []);
+const morePlaces = lang === 'zh' ? '查看全部周边景点' : lang === 'th' ? 'ดูที่เที่ยวใกล้เคียงทั้งหมด' : 'See all nearby places';
 const tripLabels = lang === 'zh'
   ? { title: '周边游览与一日路线', intro: '从虎穴寺顺路探索甲米镇，或单独规划翡翠池、温泉等内陆行程；每篇攻略均附有路线、游览重点和目的地地图。', action: '查看路线攻略 →' }
   : lang === 'th'
@@ -41,12 +42,22 @@ const tripLabels = lang === 'zh'
     <div class="nearby-guides">
       <h3>{nearbyLabel(lang)}</h3>
       <div class="nearby-guide-grid">
-        {places.map((place) => (
+        {places.slice(0, 3).map((place) => (
           <a href={`/${lang}/${place.slug}/`} class="nearby-guide-link">
             <strong>{place.cardLabel}</strong><span>{place.cardDesc}</span>
           </a>
         ))}
       </div>
+      <details class="nearby-guides">
+        <summary>{morePlaces}</summary>
+        <div class="nearby-guide-grid">
+          {places.slice(3).map((place) => (
+            <a href={`/${lang}/${place.slug}/`} class="nearby-guide-link">
+              <strong>{place.cardLabel}</strong><span>{place.cardDesc}</span>
+            </a>
+          ))}
+        </div>
+      </details>
     </div>
     {(
       <div class="nearby-guides">

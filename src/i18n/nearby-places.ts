@@ -1,3 +1,4 @@
+import { expansionSlugs, getExpansionPlace } from './nearby-expansion';
 import type { TopicContent } from './topics';
 
 type Language = 'en' | 'zh' | 'th';
@@ -66,12 +67,12 @@ const places: Record<string, {
   },
 };
 
-export const nearbySlugs = Object.keys(places);
+export const nearbySlugs = [...Object.keys(places), ...expansionSlugs];
 export const nearbyLabel = (lang: string) => (copy[lang as Language] ?? copy.en).label;
 
 export function getNearbyPlace(slug: string, lang: string) {
   const place = places[slug];
-  if (!place) return;
+  if (!place) return getExpansionPlace(slug, lang);
   const locale = (lang in copy ? lang : 'en') as Language;
   const labels = copy[locale];
   const [name, area, access, intro, transport, admission, route, photo, stay] = place.text[locale];
@@ -89,7 +90,7 @@ export function getNearbyPlace(slug: string, lang: string) {
     },
     sections: labels.headings.map((heading, index) => ({ id: ['about', 'transport', 'admission', 'route', 'photo', 'stay'][index], heading, body: bodies[index] })),
     faq: labels.questions.map((q, index) => ({ q, a: answers[index] })),
-    related: nearbySlugs.filter((key) => key !== slug).map((key) => ({ slug: key, label: places[key].text[locale][0] })),
+    related: Object.keys(places).filter((key) => key !== slug).map((key) => ({ slug: key, label: places[key].text[locale][0] })),
   };
   return { topic, source: place.source, photoSource: place.photoSource };
 }
