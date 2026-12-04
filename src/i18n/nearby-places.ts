@@ -1,3 +1,4 @@
+import { enrichNearby } from './nearby-details';
 import { expansionSlugs, getExpansionPlace } from './nearby-expansion';
 import type { TopicContent } from './topics';
 
@@ -72,7 +73,10 @@ export const nearbyLabel = (lang: string) => (copy[lang as Language] ?? copy.en)
 
 export function getNearbyPlace(slug: string, lang: string) {
   const place = places[slug];
-  if (!place) return getExpansionPlace(slug, lang);
+  if (!place) {
+    const expansion = getExpansionPlace(slug, lang);
+    return expansion && enrichNearby(expansion, lang);
+  }
   const locale = (lang in copy ? lang : 'en') as Language;
   const labels = copy[locale];
   const [name, area, access, intro, transport, admission, route, photo, stay] = place.text[locale];
@@ -92,5 +96,5 @@ export function getNearbyPlace(slug: string, lang: string) {
     faq: labels.questions.map((q, index) => ({ q, a: answers[index] })),
     related: Object.keys(places).filter((key) => key !== slug).map((key) => ({ slug: key, label: places[key].text[locale][0] })),
   };
-  return { topic, source: place.source, photoSource: place.photoSource };
+  return enrichNearby({ topic, source: place.source, photoSource: place.photoSource }, lang);
 }

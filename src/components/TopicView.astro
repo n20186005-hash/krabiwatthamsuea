@@ -14,10 +14,12 @@ const { topic, lang, place } = Astro.props;
 const ui = topicUi[lang] ?? topicUi.en;
 const homePath = `/${lang}/`;
 const placeLabels = lang === 'zh'
-  ? { photos: '实景照片', photoSource: '照片来源', source: '泰国旅游局资料', reviews: '查看该景点的游客评价', temple: '甲米虎穴寺' }
+  ? { photos: '实景照片', photoSource: '照片来源', source: '景点资料', reviews: '查看该景点的游客评价', temple: '甲米虎穴寺' }
   : lang === 'th'
-  ? { photos: 'ภาพถ่ายสถานที่', photoSource: 'ที่มาของภาพ', source: 'ข้อมูลจากการท่องเที่ยวแห่งประเทศไทย', reviews: 'อ่านรีวิวสถานที่นี้', temple: 'วัดถ้ำเสือ กระบี่' }
-  : { photos: 'Photographs', photoSource: 'Photo source', source: 'Tourism Authority of Thailand', reviews: 'Read reviews for this place', temple: 'Tiger Cave Temple, Krabi' };
+  ? { photos: 'ภาพถ่ายสถานที่', photoSource: 'ที่มาของภาพ', source: 'ข้อมูลสถานที่', reviews: 'อ่านรีวิวสถานที่นี้', temple: 'วัดถ้ำเสือ กระบี่' }
+  : { photos: 'Photographs', photoSource: 'Photo source', source: 'Visitor information', reviews: 'Read reviews for this place', temple: 'Tiger Cave Temple, Krabi' };
+const placeAbout = lang === 'zh' ? `关于${topic.h1}` : lang === 'th' ? `เกี่ยวกับ${topic.h1}` : `About ${topic.h1}`;
+const placeMap = lang === 'zh' ? `在 Google Maps 查看${topic.h1}` : lang === 'th' ? `ดู${topic.h1}บน Google Maps` : `Find ${topic.h1} on Google Maps`;
 const isExtended = Boolean(topic.images?.length);
 const guideLabels = lang === 'zh' ? {
   about: '关于甲米虎穴寺', about1: '甲米虎穴寺（Wat Tham Suea）是一座仍在进行佛教修行与礼拜的山林寺院。洞穴佛殿、泰式宗教建筑和石灰岩林地构成连续的圣地景观。寺院僧团管理宗教活动与现场参观安排；游览时请遵守当天标识和指引。', about2: '从山脚洞穴到山顶金佛观景台，景观与体力要求变化很大。即使不登顶，仍值得仔细欣赏山脚殿宇和宗教空间。', photos: '甲米虎穴寺实景照片', photosNote: '以下展示虎穴寺实地景观。如行程包括其他景点，请使用下方各目的地专属地图，切勿混淆地点。', directions: '地点与交通导航', map: '在 Google Maps 查看此目的地 ↗', templeMap: '甲米虎穴寺地图位置 ↗',
@@ -35,7 +37,7 @@ const guideLabels = lang === 'zh' ? {
     <h1 class="topic-h1">{topic.h1}</h1>
     <p class="section-lead">{topic.intro}</p>
     <div class="hero-meta">
-      {place && topic.destination ? <a class="rating-chip" href={topic.destination.mapUrl}>{guideLabels.map}</a> : <a class="rating-chip" href={attraction.mapsShareUrl} target="_blank" rel="noopener">
+      {place && topic.destination ? <a class="rating-chip" href={topic.destination.mapUrl}>{placeMap}</a> : <a class="rating-chip" href={attraction.mapsShareUrl} target="_blank" rel="noopener">
         <span class="star" aria-hidden="true">&#9733;</span>
         <span>{attraction.ratingValue} &middot; {attraction.reviewCountDisplay}</span>
         <span class="src">{placeLabels.temple} · Google Maps</span>
@@ -44,6 +46,15 @@ const guideLabels = lang === 'zh' ? {
     </div>
   </div>
 </section>
+
+{place && (
+  <section class="guide-about container" id="about-place">
+    <h2>{placeAbout}</h2>
+    <p>{place.manager}</p>
+    <p>{place.focus}</p>
+    <p><a href={place.source}>{placeLabels.source}</a></p>
+  </section>
+)}
 
 {isExtended && !place && (
   <section class="guide-about container" aria-label="About the temple">
@@ -95,7 +106,7 @@ const guideLabels = lang === 'zh' ? {
     <h2>{guideLabels.directions}</h2>
     <p><strong>{topic.destination.name}</strong> — {topic.destination.note}</p>
     <div class="map-actions">
-      <a class="map-cta" href={topic.destination.mapUrl} target="_blank" rel="noopener noreferrer">{guideLabels.map}</a>
+      <a class="map-cta" href={topic.destination.mapUrl} target="_blank" rel="noopener noreferrer">{place ? placeMap : guideLabels.map}</a>
       {!place && topic.destination.name !== 'Wat Tham Suea (Tiger Cave Temple), Krabi' && (
         <a class="map-secondary" href="https://maps.app.goo.gl/hf7r4tLxYcYivFsd6" target="_blank" rel="noopener noreferrer">{guideLabels.templeMap}</a>
       )}
