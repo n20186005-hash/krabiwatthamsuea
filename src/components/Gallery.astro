@@ -2,8 +2,13 @@
 import { getI18n } from '../i18n/ui';
 import { attraction } from '../config';
 
-const { messages } = getI18n(Astro.url);
+const { lang, messages } = getI18n(Astro.url);
 const g = messages.gallery;
+const controls = lang === 'zh'
+  ? { close: '关闭照片', prev: '上一张照片', next: '下一张照片' }
+  : lang === 'th'
+  ? { close: 'ปิดภาพ', prev: 'ภาพก่อนหน้า', next: 'ภาพถัดไป' }
+  : { close: 'Close photo', prev: 'Previous photo', next: 'Next photo' };
 
 const count = 28;
 const spans = ['gallery-span-2','gallery-span-3','gallery-span-1','gallery-span-1','gallery-span-1','gallery-span-4','gallery-span-4','gallery-span-1','gallery-span-1','gallery-span-1','gallery-span-2','gallery-span-3'];
@@ -45,10 +50,10 @@ const spans = ['gallery-span-2','gallery-span-3','gallery-span-1','gallery-span-
 </section>
 
 <div id="lightbox" class="lightbox" hidden>
-  <button class="lb-close" aria-label="close">×</button>
-  <button class="lb-nav lb-prev" aria-label="prev">‹</button>
+  <button class="lb-close" aria-label={controls.close}>×</button>
+  <button class="lb-nav lb-prev" aria-label={controls.prev}>‹</button>
   <img id="lbImg" src="" alt="" />
-  <button class="lb-nav lb-next" aria-label="next">›</button>
+  <button class="lb-nav lb-next" aria-label={controls.next}>›</button>
 </div>
 
 <style>

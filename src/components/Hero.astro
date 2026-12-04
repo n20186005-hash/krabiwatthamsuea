@@ -2,10 +2,10 @@
 import { getI18n } from '../i18n/ui';
 import { attraction } from '../config';
 
-const { messages } = getI18n(Astro.url);
+const { lang, messages } = getI18n(Astro.url);
 const h = messages.hero;
 const heroImg = attraction.heroImage;
-const heroAlt = `${attraction.fullName} — Main view in ${attraction.city}, ${attraction.country}`;
+const heroAlt = lang === 'zh' ? '泰国甲米虎穴寺主景' : lang === 'th' ? 'ภาพหลักของวัดถ้ำเสือ จังหวัดกระบี่' : 'Main view of Tiger Cave Temple in Krabi, Thailand';
 
 const facts = [
   { k: h.facts.rating, v: h.facts.ratingValue },

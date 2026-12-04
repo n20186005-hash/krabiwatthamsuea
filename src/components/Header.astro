@@ -12,6 +12,11 @@ const lang = getLangFromUrl(Astro.url);
 const { messages } = getI18n(Astro.url);
 const nav = messages.header;
 const t = messages.common;
+const navigation = lang === 'zh'
+  ? { primary: '主导航', menu: '打开菜单', mobile: '移动端导航' }
+  : lang === 'th'
+  ? { primary: 'เมนูหลัก', menu: 'เปิดเมนู', mobile: 'เมนูบนมือถือ' }
+  : { primary: 'Primary navigation', menu: 'Open menu', mobile: 'Mobile navigation' };
 
 const navLinks = [
   { href: `#overview`, label: nav.overview },
@@ -38,7 +43,7 @@ const langHref = (l: string) => `/${l}/${rest ? rest + '/' : ''}`;
       <span class="brand-text">{nav.siteName}</span>
     </a>
 
-    <nav class="nav-desktop" aria-label="primary">
+    <nav class="nav-desktop" aria-label={navigation.primary}>
       {navLinks.map((l) => <a href={`/${lang}/${l.href}`}>{l.label}</a>)}
     </nav>
 
@@ -59,13 +64,13 @@ const langHref = (l: string) => `/${l}/${rest ? rest + '/' : ''}`;
         ))}
       </div>
 
-      <button id="menuToggle" class="icon-btn menu-toggle" aria-label="menu">
+      <button id="menuToggle" class="icon-btn menu-toggle" aria-label={navigation.menu}>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
   </div>
 
-  <nav class="nav-mobile" id="navMobile" aria-label="mobile">
+  <nav class="nav-mobile" id="navMobile" aria-label={navigation.mobile}>
     {navLinks.map((l) => <a href={`/${lang}/${l.href}`}>{l.label}</a>)}
   </nav>
 </header>

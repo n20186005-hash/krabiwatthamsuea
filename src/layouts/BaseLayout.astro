@@ -26,7 +26,7 @@ const { messages } = getI18n(Astro.url);
 
 const heroImage = `${siteConfig.baseUrl}${place?.images?.[0]?.src ?? attraction.heroImage}`;
 const schemaImages = attraction.galleryImages.map((p) => `${siteConfig.baseUrl}${p}`);
-const imageAlt = place?.h1 ?? `${attraction.fullName} — ${attraction.city}, ${attraction.country}`;
+const imageAlt = place?.h1 ?? (lang === 'zh' ? '泰国甲米虎穴寺' : lang === 'th' ? 'วัดถ้ำเสือ จังหวัดกระบี่ ประเทศไทย' : 'Tiger Cave Temple, Krabi, Thailand');
 
 const altOgLocales = languagesList.filter((l) => l !== lang).map((l) => ogLocale[l]).filter(Boolean);
 

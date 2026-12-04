@@ -62,7 +62,7 @@ const { messages } = getI18n(Astro.url);
   <TopicLinks />
   <Responsible />
   <Support />
-  <section class="section-padding" aria-label="Credits and sources">
+  <section class="section-padding" aria-label={messages.sources.title}>
     <div class="container" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
       <a class="source-page-link" href={`/${langParam}/photo-credits/`}>{messages.credits.title} →</a>
       <a class="source-page-link" href={`/${langParam}/sources-and-updates/`}>{messages.sources.title} →</a>

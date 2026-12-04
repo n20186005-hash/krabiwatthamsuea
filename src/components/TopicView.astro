@@ -87,7 +87,7 @@ const guideLabels = lang === 'zh' ? {
 )}
 
 {isExtended && !place && (
-  <section class="guide-about container" aria-label="About the temple">
+  <section class="guide-about container" aria-label={guideLabels.about}>
     <h2>{guideLabels.about}</h2>
     <p>{guideLabels.about1}</p>
     <p>{guideLabels.about2}</p>

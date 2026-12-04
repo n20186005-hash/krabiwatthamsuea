@@ -1,9 +1,8 @@
 ---
 import { getI18n } from '../i18n/ui';
 import attrib from '../data/photo-attributions.json';
-import { attraction } from '../config';
 
-const { messages } = getI18n(Astro.url);
+const { lang, messages } = getI18n(Astro.url);
 const c = messages.credits;
 ---
 
@@ -18,7 +17,7 @@ const c = messages.credits;
         <li class="credit-card">
           <img
             src={`/gallery/${a.file}`}
-            alt={`${attraction.fullName} (${attraction.city}, ${attraction.country}) — photo ${i + 1}`}
+            alt={lang === 'zh' ? `甲米虎穴寺第 ${i + 1} 张照片` : lang === 'th' ? `ภาพวัดถ้ำเสือ กระบี่ ภาพที่ ${i + 1}` : `Tiger Cave Temple, Krabi — photo ${i + 1}`}
             loading="lazy"
             width="120"
             height="80"
