@@ -4,6 +4,7 @@ import { topics, topicSlugs } from '../../../i18n/topics';
 import { extendedGuides } from '../../../i18n/extended-guides';
 import { localizedExtendedGuides } from '../../../i18n/extended-locales';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getNearbyPlace, nearbySlugs } from '../../../i18n/nearby-places';
 import TopicView from '../../../components/TopicView.astro';
 
 export const getStaticPaths = () =>
@@ -11,12 +12,13 @@ export const getStaticPaths = () =>
     ...(languagesList as readonly string[]).flatMap((lang) =>
       topicSlugs.map((slug) => ({ params: { lang, topic: slug } }))
     ),
-    ...(languagesList as readonly string[]).flatMap((lang) => Object.keys(extendedGuides).map((slug) => ({ params: { lang, topic: slug } }))),
+    ...(languagesList as readonly string[]).flatMap((lang) => [...Object.keys(extendedGuides), ...nearbySlugs].map((slug) => ({ params: { lang, topic: slug } }))),
   ];
 
 const lang = Astro.params.lang ?? '';
 const slug = Astro.params.topic ?? '';
-const topic = topics[lang]?.[slug] ?? (lang === 'en' ? extendedGuides[slug] : localizedExtendedGuides[lang as 'zh' | 'th']?.[slug]);
+const place = getNearbyPlace(slug, lang);
+const topic = place?.topic ?? topics[lang]?.[slug] ?? (lang === 'en' ? extendedGuides[slug] : localizedExtendedGuides[lang as 'zh' | 'th']?.[slug]);
 
 if (!topic) {
   return new Response('Not Found', {
@@ -31,7 +33,8 @@ if (!topic) {
   description={topic.description}
   path={slug}
   faqItems={topic.faq}
+  place={place?.topic}
   breadcrumbTail={{ name: topic.h1 }}
 >
-  <TopicView topic={topic} lang={lang} />
+  <TopicView topic={topic} lang={lang} place={place} />
 </BaseLayout>

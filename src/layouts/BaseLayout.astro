@@ -13,19 +13,20 @@ interface Props {
   faqItems?: { q: string; a: string }[];
   /** 面包屑末项名称（专题页填专题标题，否则用通用「当前页」标签） */
   breadcrumbTail?: { name: string; id?: string };
+  place?: Pick<import('../i18n/topics').TopicContent, 'h1' | 'description' | 'destination' | 'images'>;
   singleLanguage?: boolean;
 }
 
-const { title, description, path = '', faqItems, breadcrumbTail, singleLanguage = false } = Astro.props;
+const { title, description, path = '', faqItems, breadcrumbTail, place, singleLanguage = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const htmlLang = htmlLangAttr(lang);
 const alts = buildAlternates(path);
 const canonical = alts[lang] ?? alts.zh;
 const { messages } = getI18n(Astro.url);
 
-const heroImage = `${siteConfig.baseUrl}${attraction.heroImage}`;
+const heroImage = `${siteConfig.baseUrl}${place?.images?.[0]?.src ?? attraction.heroImage}`;
 const schemaImages = attraction.galleryImages.map((p) => `${siteConfig.baseUrl}${p}`);
-const imageAlt = `${attraction.fullName} — ${attraction.city}, ${attraction.country}`;
+const imageAlt = place?.h1 ?? `${attraction.fullName} — ${attraction.city}, ${attraction.country}`;
 
 const altOgLocales = languagesList.filter((l) => l !== lang).map((l) => ogLocale[l]).filter(Boolean);
 
@@ -168,15 +169,20 @@ const breadcrumbLd = (() => {
     {altOgLocales.map((loc) => <meta property="og:locale:alternate" content={loc} />)}
     <meta property="og:image" content={heroImage} />
     <meta property="og:image:alt" content={imageAlt} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {!place && <meta property="og:image:width" content="1200" />}
+    {!place && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={heroImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(place ? {
+      "@context": "https://schema.org", "@type": "TouristAttraction",
+      "@id": canonical + "#attraction", name: place.h1, description: place.description,
+      url: canonical, image: heroImage, hasMap: place.destination?.mapUrl,
+      address: place.destination?.note,
+    } : jsonLd)}></script>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)}></script>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteLd)}></script>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)}></script>

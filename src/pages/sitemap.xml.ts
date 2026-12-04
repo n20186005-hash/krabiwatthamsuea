@@ -3,6 +3,8 @@ import { languagesList, buildAlternates, htmlLangAttr } from '../i18n/ui';
 import { topicSlugs } from '../i18n/topics';
 import { extendedGuides } from '../i18n/extended-guides';
 
+import { nearbySlugs } from '../i18n/nearby-places';
+
 /* 预渲染为静态文件，由 CDN 直接返回，不占用 Worker 调用 */
 export const prerender = true;
 
@@ -55,7 +57,7 @@ export const GET: APIRoute = () => {
     })
     .join('\n');
 
-  const extendedGuideEntries = Object.keys(extendedGuides).flatMap((slug) => {
+  const extendedGuideEntries = [...Object.keys(extendedGuides), ...nearbySlugs].flatMap((slug) => {
     const links = buildAlternates(slug);
     return languagesList.map((lang) => [
       '  <url>',
