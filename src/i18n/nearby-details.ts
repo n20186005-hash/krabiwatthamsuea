@@ -1,4 +1,5 @@
 import raw from './nearby-details.txt?raw';
+import { nearbyVisit } from './nearby-visit';
 import type { TopicContent } from './topics';
 
 const details = new Map(raw.trim().split('\n').map((line) => {
@@ -55,8 +56,10 @@ export function enrichNearby<T extends { topic: TopicContent; source: string }>(
   mapUrl.searchParams.set('query', `${mapUrl.searchParams.get('query')} ${detail.fields[0]}`);
   const basic = topic.quickFacts?.slice(1) ?? [];
   const hasRoute = topic.sections.some(({ id }) => id === 'route');
+  const visit = nearbyVisit({ ...topic, quickFacts: [{ label: label.area, value: area }, ...basic] }, lang, focus);
   return {
     ...place,
+    visit,
     source: sources[topic.slug] ?? place.source,
     manager,
     focus,
@@ -70,6 +73,7 @@ export function enrichNearby<T extends { topic: TopicContent; source: string }>(
       ],
       faq: [
         ...topic.faq,
+        ...visit.faq,
         { q: label.who, a: manager },
         { q: label.signs, a: focus },
       ],

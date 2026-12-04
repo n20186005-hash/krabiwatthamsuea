@@ -20,6 +20,7 @@ const placeLabels = lang === 'zh'
   : { photos: 'Photographs', photoSource: 'Photo source', source: 'Visitor information', reviews: 'Read reviews for this place', temple: 'Tiger Cave Temple, Krabi' };
 const placeAbout = lang === 'zh' ? `关于${topic.h1}` : lang === 'th' ? `เกี่ยวกับ${topic.h1}` : `About ${topic.h1}`;
 const placeMap = lang === 'zh' ? `在 Google Maps 查看${topic.h1}` : lang === 'th' ? `ดู${topic.h1}บน Google Maps` : `Find ${topic.h1} on Google Maps`;
+const visit = place?.visit;
 const isExtended = Boolean(topic.images?.length);
 const guideLabels = lang === 'zh' ? {
   about: '关于甲米虎穴寺', about1: '甲米虎穴寺（Wat Tham Suea）是一座仍在进行佛教修行与礼拜的山林寺院。洞穴佛殿、泰式宗教建筑和石灰岩林地构成连续的圣地景观。寺院僧团管理宗教活动与现场参观安排；游览时请遵守当天标识和指引。', about2: '从山脚洞穴到山顶金佛观景台，景观与体力要求变化很大。即使不登顶，仍值得仔细欣赏山脚殿宇和宗教空间。', photos: '甲米虎穴寺实景照片', photosNote: '以下展示虎穴寺实地景观。如行程包括其他景点，请使用下方各目的地专属地图，切勿混淆地点。', directions: '地点与交通导航', map: '在 Google Maps 查看此目的地 ↗', templeMap: '甲米虎穴寺地图位置 ↗',
@@ -42,18 +43,47 @@ const guideLabels = lang === 'zh' ? {
         <span>{attraction.ratingValue} &middot; {attraction.reviewCountDisplay}</span>
         <span class="src">{placeLabels.temple} · Google Maps</span>
       </a>}
+      {visit && <a class="rating-chip" href="#opening-hours">{visit.h[4]}</a>}
+      {place && topic.destination && <a class="rating-chip" href="#visitor-reviews">{placeLabels.reviews}</a>}
       <span class="verified">{ui.updatedLabel} {topic.updated}</span>
     </div>
   </div>
 </section>
 
-{place && (
-  <section class="guide-about container" id="about-place">
-    <h2>{placeAbout}</h2>
-    <p>{place.manager}</p>
-    <p>{place.focus}</p>
-    <p><a href={place.source}>{placeLabels.source}</a></p>
-  </section>
+{place && visit && (
+  <>
+    <section class="guide-about container" id="about-place">
+      <h2>{placeAbout}</h2>
+      <p>{place.manager}</p>
+      <p>{place.focus}</p>
+      <p><a href={place.source}>{placeLabels.source}</a></p>
+    </section>
+    <article class="topic-body container">
+      <section class="topic-section"><h2>{visit.h[0]}</h2><p>{topic.intro}</p></section>
+      <section class="topic-section"><h2>{visit.h[1]}</h2><p>{visit.plan?.body ?? visit.notes}</p></section>
+      <section class="topic-section"><h2>{visit.h[2]}</h2><p>{visit.highlights}</p></section>
+      <section class="topic-section">
+        <h2>{visit.h[3]}</h2>
+        <table class="visitor-facts">
+          <tbody>{visit.facts.map((fact) => <tr><th scope="row">{fact.label}</th><td>{fact.value}</td></tr>)}</tbody>
+        </table>
+      </section>
+      <section class="topic-section" id="opening-hours"><h2>{visit.h[4]}</h2><p>{visit.hours}</p></section>
+      <section class="topic-section" id="admission-costs"><h2>{visit.h[5]}</h2><p>{visit.fees}</p></section>
+      {visit.access && <section class="topic-section"><h2>{visit.h[6]}</h2><p>{visit.access.body}</p></section>}
+      <section class="topic-section"><h2>{visit.h[7]}</h2><p>{place.focus}</p></section>
+      {visit.supplemental.map((section) => (
+        <section class="topic-section" id={section.id}><h2>{section.heading}</h2><p>{section.body}</p></section>
+      ))}
+      <section class="topic-section" id="route">
+        <h2>{visit.h[8]}</h2>
+        <ol class="visitor-steps">{visit.routeSteps.map((step) => <li>{step}</li>)}</ol>
+      </section>
+      <section class="topic-section"><h2>{visit.h[9]}</h2><p>{visit.notes}</p></section>
+      <section class="topic-section"><h2>{visit.h[10]}</h2><p>{visit.photoText}</p></section>
+      {visit.stay && <section class="topic-section"><h2>{visit.h[11]}</h2><p>{visit.stay.body}</p></section>}
+    </article>
+  </>
 )}
 
 {isExtended && !place && (
@@ -64,7 +94,7 @@ const guideLabels = lang === 'zh' ? {
   </section>
 )}
 
-{topic.quickFacts && (
+{!place && topic.quickFacts && (
   <div class="container">
     <div class="quick-facts" role="list">
       {topic.quickFacts.map((f) => (
@@ -77,14 +107,14 @@ const guideLabels = lang === 'zh' ? {
   </div>
 )}
 
-<article class="topic-body container">
+{!place && <article class="topic-body container">
   {topic.sections.map((s) => (
     <section class="topic-section" id={s.id}>
       <h2>{s.heading}</h2>
       <p>{s.body}</p>
     </section>
   ))}
-</article>
+</article>}
 
 {topic.images && (
   <section class="guide-gallery container" aria-label={place ? placeLabels.photos : guideLabels.photos}>
@@ -101,8 +131,16 @@ const guideLabels = lang === 'zh' ? {
   </section>
 )}
 
+{place && topic.destination && (
+  <section class="guide-map container" id="visitor-reviews">
+    <h2>{placeLabels.reviews}</h2>
+    <p><a href={topic.destination.mapUrl}>{placeMap}</a></p>
+    <p><a href={place.source}>{placeLabels.source}</a></p>
+  </section>
+)}
+
 {topic.destination && (
-  <section class="guide-map container" aria-label="Location and directions">
+  <section class="guide-map container" aria-label={guideLabels.directions}>
     <h2>{guideLabels.directions}</h2>
     <p><strong>{topic.destination.name}</strong> — {topic.destination.note}</p>
     <div class="map-actions">
@@ -111,14 +149,6 @@ const guideLabels = lang === 'zh' ? {
         <a class="map-secondary" href="https://maps.app.goo.gl/hf7r4tLxYcYivFsd6" target="_blank" rel="noopener noreferrer">{guideLabels.templeMap}</a>
       )}
     </div>
-  </section>
-)}
-
-{place && topic.destination && (
-  <section class="guide-map container">
-    <h2>{placeLabels.reviews}</h2>
-    <p><a href={topic.destination.mapUrl}>Google Maps</a></p>
-    <p><a href={place.source}>{placeLabels.source}</a></p>
   </section>
 )}
 
@@ -154,6 +184,10 @@ const guideLabels = lang === 'zh' ? {
 </section>
 
 <style>
+  .visitor-facts { width: 100%; max-width: 44rem; border-collapse: collapse; }
+  .visitor-facts th, .visitor-facts td { text-align: start; padding: 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .visitor-steps { padding-inline-start: 1.6rem; list-style: decimal; }
+  .visitor-steps li { margin-block: 0.4rem; }
   .guide-about, .guide-gallery, .guide-map { padding-top: 2rem; padding-bottom: 2rem; }
   .guide-about { margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem; }
   .guide-about h2, .guide-gallery h2, .guide-map h2 { font-family: var(--font-display); color: var(--heading); font-size: clamp(1.4rem, 3vw, 1.85rem); margin-bottom: 0.8rem; }
