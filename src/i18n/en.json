@@ -348,7 +348,7 @@
     "tagline": "An English travel guide to Krabi's Tiger Cave Temple: climb the golden Buddha, explore the tiger cave, and understand this hillside monastery.",
     "rights": "All rights reserved.",
     "missionTitle": "About This Site",
-    "missionText": "This website is an independent, non-profit visitor information project. We are not affiliated with any government agency or official organization.\n\nData Source: The attraction information cited on this site has been cross-referenced with public data from the Tourism Authority of Thailand (TAT) and Krabi Province, and contains no commercial recommendations.",
+    "missionText": "This website is an independent visitor information project. We are not affiliated with any government agency or official organization.\n\nData Source: The attraction information cited on this site has been cross-referenced with public data from the Tourism Authority of Thailand (TAT) and Krabi Province, and contains no commercial recommendations.",
     "exploreTitle": "Explore",
     "resourcesTitle": "Official & Reference",
     "resources": [
@@ -570,7 +570,7 @@
     "eyebrow": "Visitor Services",
     "title": "Visitor Services & Nearby Facilities (Type-Level Overview)",
     "subtitle": "What follows describes facility types objectively so you can plan ahead. No specific business is recommended or rated.",
-    "neutralNotice": "This is a non-profit educational site with no commercial partnership with any business. All facility information is given only as a type-level overview; for actual conditions, please rely on on-site signage.",
+    "neutralNotice": "This is an independent visitor guide. All facility information is given only as a type-level overview; for actual conditions, please rely on on-site signage.",
     "tipsTitle": "Practical extra notes",
     "tips": [
       "Facilities cluster near the temple gate and thin out the higher you go — sort out water, toilets and supplies before you start climbing.",
@@ -978,7 +978,7 @@
       }
     ],
     "pledgeTitle": "Where we stand",
-    "pledge": "This is a non-profit educational site. We do not sell tickets, do not book services on anyone's behalf, and take no commission from any business. All content is compiled from public sources and on-the-ground knowledge, with the aim of helping visitors understand this temple and its surrounding karst ecology safely, respectfully and meaningfully. If you spot a factual error, we welcome the correction.",
+    "pledge": "This is an independent visitor guide. We do not sell tickets, do not book services on anyone's behalf, and take no commission from any business. All content is compiled from public sources and on-the-ground knowledge, with the aim of helping visitors understand this temple and its surrounding karst ecology safely, respectfully and meaningfully. If you spot a factual error, we welcome the correction.",
     "emergencyTitle": "Emergency contacts",
     "emergency": [
       { "label": "Tourist Police", "value": "1155", "note": "English-language service for tourist disputes, lost property and assistance" },

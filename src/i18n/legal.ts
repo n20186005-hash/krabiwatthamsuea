@@ -21,7 +21,7 @@ export const legal: Record<string, LegalCopy> = {
     ],
     termsTitle: 'Terms of Service', termsIntro: 'Conditions for using this independent travel-information website.',
     terms: [
-      { heading: '1. Informational purpose', paragraphs: ['This is an independent, non-profit visitor information project. It is not affiliated with any government agency, official tourism organization, Wat Tham Suea or its managing religious community. Information is provided for general planning purposes without commercial recommendations.'] },
+      { heading: '1. Informational purpose', paragraphs: ['This is an independent visitor information project. It is not affiliated with any government agency, official tourism organization, Wat Tham Suea or its managing religious community. Information is provided for general planning purposes without commercial recommendations.'] },
       { heading: '2. Accuracy and changing conditions', paragraphs: ['Visitor information is compiled from public materials, including Thailand tourism sources, relevant Krabi-area public information and the references listed on our Sources and Updates page. Opening hours, admission practices, transport availability, prices, trail access and weather can change without notice. Check official announcements and local signs before visiting. No guarantee is made that every detail is current or complete.'] },
       { heading: '3. Visitor responsibility', paragraphs: ['Climbing steep temple steps and travelling in tropical conditions involve risks. Follow local rules, respect religious practice and wildlife, and make decisions according to your own health and circumstances.'] },
       { heading: '4. Photos, content and links', paragraphs: ['The rights to displayed photographs remain with their original photographers or respective rights holders. The Photo Credits page identifies published image sources where available. Links to third parties are provided for convenience and do not imply endorsement or control over their services.'] },
@@ -49,7 +49,7 @@ export const legal: Record<string, LegalCopy> = {
     ],
     termsTitle: '服务条款', termsIntro: '使用本独立旅游资讯网站时适用的基本条件。',
     terms: [
-      { heading: '一、信息性质', paragraphs: ['本网站是独立的非营利游客信息项目，与任何政府机构、官方旅游组织、甲米虎穴寺及其管理方均无隶属关系。内容供一般行程规划参考，不构成商业性推荐。'] },
+      { heading: '一、信息性质', paragraphs: ['本网站是独立的游客信息项目，与任何政府机构、官方旅游组织、甲米虎穴寺及其管理方均无隶属关系。内容供一般行程规划参考，不构成商业性推荐。'] },
       { heading: '二、信息准确性及资料来源', paragraphs: ['本站资料整理自公开来源，包括泰国旅游资料、甲米地区相关公开信息及「资料来源与信息更新」页面列出的参考链接。原页脚曾提及清莱府，但本景点位于甲米府，故不将清莱府资料概称为本寺的信息来源。开放时间、收费、交通、阶梯通行、天气等可能临时变化，出发前应核对现场公告及官方信息。本站不保证所有资料始终完整或实时准确。'] },
       { heading: '三、游客责任', paragraphs: ['登山阶梯、热带天气和野生动物可能带来风险。游客应遵守现场管理、尊重宗教活动，并按自身健康和能力作出决定。'] },
       { heading: '四、图片与外部链接', paragraphs: ['本网站展示照片的相关权利归原摄影者或相应权利人所有。原有的图片来源记录集中在「图片来源」页面。外部链接仅用于辅助查询，不代表本站控制或认可第三方服务。'] },
@@ -77,7 +77,7 @@ export const legal: Record<string, LegalCopy> = {
     ],
     termsTitle: 'ข้อกำหนดการใช้บริการ', termsIntro: 'เงื่อนไขพื้นฐานสำหรับการใช้คู่มือท่องเที่ยวอิสระนี้',
     terms: [
-      { heading: '1. ข้อมูลเพื่อการศึกษา', paragraphs: ['เว็บไซต์นี้เป็นโครงการข้อมูลนักท่องเที่ยวอิสระที่ไม่แสวงหากำไร ไม่มีความเกี่ยวข้องกับหน่วยงานรัฐบาล องค์กรท่องเที่ยวทางการ วัดถ้ำเสือ หรือผู้ดูแลวัด และไม่มีคำแนะนำเชิงพาณิชย์'] },
+      { heading: '1. ข้อมูลเพื่อการศึกษา', paragraphs: ['เว็บไซต์นี้เป็นโครงการข้อมูลนักท่องเที่ยวอิสระ ไม่มีความเกี่ยวข้องกับหน่วยงานรัฐบาล องค์กรท่องเที่ยวทางการ วัดถ้ำเสือ หรือผู้ดูแลวัด และไม่มีคำแนะนำเชิงพาณิชย์'] },
       { heading: '2. ความถูกต้องและแหล่งข้อมูล', paragraphs: ['ข้อมูลรวบรวมจากแหล่งสาธารณะ รวมถึงข้อมูลท่องเที่ยวของประเทศไทยและข้อมูลที่เกี่ยวข้องกับจังหวัดกระบี่ ดูรายการอ้างอิงในหน้าแหล่งข้อมูลและการปรับปรุง เวลาเปิด ค่าใช้จ่าย การเดินทาง การเข้าถึงบันได และสภาพอากาศเปลี่ยนได้ ควรตรวจสอบประกาศทางการและป้ายในพื้นที่ก่อนเดินทาง'] },
       { heading: '3. ความรับผิดชอบของผู้เข้าชม', paragraphs: ['บันไดชัน อากาศร้อน และสัตว์ป่ามีความเสี่ยง โปรดปฏิบัติตามกฎ เคารพกิจกรรมทางศาสนา และประเมินสุขภาพของตน'] },
       { heading: '4. รูปภาพและลิงก์', paragraphs: ['สิทธิในรูปภาพและเนื้อหาจากภายนอกเป็นของเจ้าของที่เกี่ยวข้อง รายละเอียดแหล่งภาพอยู่ในหน้าเครดิตภาพ ลิงก์ภายนอกไม่ได้หมายถึงการรับรองบริการนั้น'] },
