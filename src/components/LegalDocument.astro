@@ -3,6 +3,19 @@ import { legal } from '../i18n/legal';
 interface Props { lang: string; kind: 'privacy' | 'terms'; }
 const { lang, kind } = Astro.props;
 const c = legal[lang] ?? legal.en;
+const affiliate = lang === 'zh' ? {
+  heading: 'Klook 联盟链接',
+  body: '通过标注的链接预订，本站可能获得佣金。点击后，Klook 可能收到联盟标识、IP 地址和浏览器信息，并使用第三方 Cookie 将预订归因到该链接。本站的统计设置不控制外站 Cookie，你可以在浏览器中管理这些 Cookie。',
+  label: 'Klook 隐私政策'
+} : lang === 'th' ? {
+  heading: 'ลิงก์พันธมิตร Klook',
+  body: 'เราอาจได้รับค่าคอมมิชชันจากการจองผ่านลิงก์ที่ระบุไว้ เมื่อคลิก Klook อาจได้รับรหัสพันธมิตร ที่อยู่ IP และข้อมูลเบราว์เซอร์ และอาจใช้คุกกี้ของบุคคลที่สามเพื่อระบุว่าการจองมาจากลิงก์ใด การตั้งค่าสถิติของเว็บไซต์นี้ไม่ควบคุมคุกกี้ภายนอก คุณจัดการคุกกี้ได้ในเบราว์เซอร์',
+  label: 'นโยบายความเป็นส่วนตัวของ Klook'
+} : {
+  heading: 'Klook affiliate links',
+  body: 'We may earn a commission on bookings through marked links. When you click, Klook may receive affiliate identifiers, your IP address and browser information and use third-party cookies to attribute bookings to the link. Our analytics settings do not control external cookies. You can manage them in your browser.',
+  label: 'Klook Privacy Policy'
+};
 const sections = kind === 'privacy' ? c.privacy : c.terms;
 ---
 <article class="legal-document container">
@@ -13,6 +26,13 @@ const sections = kind === 'privacy' ? c.privacy : c.terms;
       {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     </section>
   ))}
+  {kind === 'privacy' && (
+    <section class="legal-section">
+      <h2>{affiliate.heading}</h2>
+      <p>{affiliate.body}</p>
+      <a href="https://www.klook.com/policy/">{affiliate.label}</a>
+    </section>
+  )}
   <p class="legal-nav"><a href={`/${lang}/cookie-settings/`}>{c.cookieTitle} →</a></p>
 </article>
 <style>

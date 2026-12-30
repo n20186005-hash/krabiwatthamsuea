@@ -2,8 +2,13 @@
 import { getI18n } from '../i18n/ui';
 import { icon } from '../lib/icons';
 
-const { messages } = getI18n(Astro.url);
+const { messages, lang } = getI18n(Astro.url);
 const r = messages.responsible;
+const pledge = lang === 'zh'
+  ? '本站免费提供独立旅游资讯，不售票、不代订。通过标注的 Klook 链接预订部分可选付费导览，本站可能获得佣金。寺院和政府机构均未为这些导览背书。欢迎指正资料中的错误。'
+  : lang === 'th'
+  ? 'เว็บไซต์นี้ให้ข้อมูลท่องเที่ยวอิสระฟรี ไม่ขายบัตรหรือรับจองแทน เราอาจได้รับค่าคอมมิชชันเมื่อคุณเลือกจองทัวร์แบบเสียเงินบางรายการผ่านลิงก์ Klook ที่ระบุไว้ การแนะนำนี้ไม่ได้รับการรับรองจากวัดหรือหน่วยงานรัฐ หากพบข้อมูลผิดพลาด โปรดแจ้งให้เราทราบ'
+  : 'We provide free, independent visitor information and do not sell tickets or handle bookings. We may earn a commission if you book an optional paid tour through a marked Klook link. This recommendation carries no official endorsement from the temple or government. We welcome factual corrections.';
 ---
 
 <section class="section-padding" id="responsible">
@@ -38,7 +43,7 @@ const r = messages.responsible;
       <div class="resp-pledge card">
         <span class="resp-ico" set:html={icon('hands')} />
         <h3>{r.pledgeTitle}</h3>
-        <p>{r.pledge}</p>
+        <p>{pledge}</p>
       </div>
 
       <div class="resp-emergency card">

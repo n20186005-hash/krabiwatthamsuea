@@ -1,8 +1,7 @@
 ---
 import { languagesList, getI18n } from '../../i18n/ui';
 
-/* 静态预渲染：枚举全部语言，构建期生成 /en/、/th/、/zh/ 三个静态页。
-   天气在构建期抓取一次快照并固化进 HTML（Open-Meteo 在构建环境可访问）。 */
+/* 静态预渲染：枚举全部语言，构建期生成 /en/、/th/、/zh/ 三个静态页。 */
 export const getStaticPaths = () =>
   (languagesList as readonly string[]).map((lang) => ({ params: { lang } }));
 
@@ -22,7 +21,7 @@ import Visit from '../../components/Visit.astro';
 import Transport from '../../components/Transport.astro';
 import Tips from '../../components/Tips.astro';
 import BestTime from '../../components/BestTime.astro';
-import Weather from '../../components/Weather.astro';
+import { forecast } from '../../i18n/forecast';
 import Seasons from '../../components/Seasons.astro';
 import Facilities from '../../components/Facilities.astro';
 import Itinerary from '../../components/Itinerary.astro';
@@ -38,6 +37,7 @@ import TopicLinks from '../../components/TopicLinks.astro';
 import Responsible from '../../components/Responsible.astro';
 
 const { messages } = getI18n(Astro.url);
+const weather = forecast(langParam);
 ---
 
 <BaseLayout title={messages.meta.title} description={messages.meta.description}>
@@ -47,7 +47,15 @@ const { messages } = getI18n(Astro.url);
   <Visit />
   <Transport />
   <BestTime />
-  <Weather />
+  <section class="section-padding" id="weather">
+    <div class="container">
+      <span class="eyebrow">{weather.name}</span>
+      <h2 class="section-title">{weather.desc}</h2>
+      <p class="section-lead">{weather.note}</p>
+      <a class="source-page-link" href={weather.url}>{weather.action} ↗</a>
+      <a class="source-page-link" href="https://www.tmd.go.th/en/forecast/shipping">{weather.marine} ↗</a>
+    </div>
+  </section>
   <Seasons />
   <Facilities />
   <Itinerary />
@@ -71,6 +79,6 @@ const { messages } = getI18n(Astro.url);
 </BaseLayout>
 
 <style>
-  .source-page-link { display:inline-flex;align-items:center;padding:14px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--heading);font-weight:700;text-decoration:none; }
+  .source-page-link { display:inline-flex;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;align-items:center;padding:14px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--heading);font-weight:700;text-decoration:none; }
   .source-page-link:hover { border-color:var(--accent);color:var(--accent-strong); }
 </style>

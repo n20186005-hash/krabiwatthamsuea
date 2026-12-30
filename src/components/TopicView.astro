@@ -1,4 +1,5 @@
 ---
+import KrabiDayTour from './KrabiDayTour.astro';
 import { nearbyLabel, type getNearbyPlace } from '../i18n/nearby-places';
 import type { TopicContent } from '../i18n/topics';
 import { topicUi } from '../i18n/topics';
@@ -49,6 +50,8 @@ const guideLabels = lang === 'zh' ? {
     </div>
   </div>
 </section>
+
+{topic.slug === 'emerald-pool-combination' && <KrabiDayTour lang={lang} />}
 
 {place && visit && (
   <>

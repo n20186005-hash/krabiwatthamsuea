@@ -2,8 +2,11 @@
 import { getI18n } from '../i18n/ui';
 import { attraction } from '../config';
 
+import { forecast } from '../i18n/forecast';
+
 const { messages, lang } = getI18n(Astro.url);
 const s = messages.sources;
+const sources = [...s.items.filter((item: { url: string }) => item.url !== 'https://open-meteo.com/'), forecast(lang)];
 ---
 
 <section class="section-padding" id="sources">
@@ -29,7 +32,7 @@ const s = messages.sources;
     </p>
 
     <ul class="sources-list">
-      {s.items.map((it: any) => (
+      {sources.map((it: any) => (
         <li class="source-card">
           <a href={it.url} target="_blank" rel="noopener noreferrer">{it.name}</a>
           <p>{it.desc}</p>

@@ -21,7 +21,7 @@ const navigation = lang === 'zh'
 const navLinks = [
   { href: `#overview`, label: nav.overview },
   { href: `#visit`, label: nav.visit },
-  { href: `#weather`, label: nav.weather },
+  { href: `#weather`, label: lang === 'zh' ? '天气预报' : nav.weather ?? 'Weather' },
   { href: `#transport`, label: nav.transport },
   { href: `#facilities`, label: nav.facilities },
   { href: `#history`, label: nav.history },

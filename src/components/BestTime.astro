@@ -1,15 +1,20 @@
 ---
 import { getI18n } from '../i18n/ui';
 
-const { messages } = getI18n(Astro.url);
+const { messages, lang } = getI18n(Astro.url);
 const b = messages.bestTime;
+const timingNote = lang === 'zh'
+  ? '以下是自助游的一般时段建议，无法保证凉爽、少人或看见日落。先核实当天开放时间、天气和台阶通行情况，预留天黑前下山的时间。'
+  : lang === 'th'
+  ? 'ช่วงเวลาด้านล่างเป็นแนวทางสำหรับผู้เดินทางเอง อากาศอาจร้อน คนอาจมาก และอาจมองไม่เห็นพระอาทิตย์ตก ตรวจสอบเวลาเปิด สภาพอากาศ และการเปิดบันไดในวันนั้น เผื่อเวลาลงก่อนมืด'
+  : 'These are general suggestions for independent visits. Cool weather, quiet steps and sunset views are not guaranteed. Check the day’s opening hours, weather and stair access, and allow time to descend before dark.';
 ---
 
 <section class="section-padding" id="best-time">
   <div class="container">
     <span class="eyebrow">{b.eyebrow}</span>
     <h2 class="section-title">{b.title}</h2>
-    <p class="section-lead">{b.subtitle}</p>
+    <p class="section-lead">{timingNote}</p>
 
     <h3 class="group-title">{b.dayTitle}</h3>
     <div class="bt-grid">

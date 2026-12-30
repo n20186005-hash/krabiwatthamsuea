@@ -1,0 +1,50 @@
+---
+interface Props { lang: string }
+const { lang } = Astro.props;
+const copy = lang === 'zh' ? {
+  title: '想把虎穴寺、翡翠池和温泉排在同一天？',
+  choice: '虎穴寺普通入场免费，可以自助参观。若登顶是重点，建议单独留足往返时间。Klook 的付费一日团在寺院约停留 1 小时，不保证登顶。',
+  details: '全程约 9 小时（08:00–17:00），含用车、英语导游、午餐、饮用水和保险。温泉及翡翠池门票另付。预订前请在 Klook 确认甲米或奥南的酒店是否在接送范围内，以及当天集合时间。',
+  safety: '登顶需爬陡峭台阶。若爬山有健康风险，请留在山下。行程不保证全程无台阶，需要无障碍通行请先向运营方确认。请勿喂猴或攀爬栏杆。',
+  action: '在 Klook 查一日团价格',
+  disclosure: '通过此链接预订，本站可能获得佣金。',
+  self: '以下是自助行程建议，跟团顺序以运营方安排为准。'
+} : lang === 'th' ? {
+  title: 'เที่ยววัดถ้ำเสือ สระมรกต และน้ำตกร้อนในวันเดียว',
+  choice: 'เข้าชมวัดทั่วไปได้ฟรีและไปเองได้ หากตั้งใจขึ้นยอดเขา ควรไปเองและเผื่อเวลาขึ้นลง ทัวร์แบบเสียเงินบน Klook แวะวัดประมาณ 1 ชั่วโมง จึงไม่รับประกันว่าจะขึ้นถึงยอดเขา',
+  details: 'ทัวร์ประมาณ 9 ชั่วโมง (08:00–17:00 น.) รวมรถรับส่ง ไกด์ภาษาอังกฤษ อาหารกลางวัน น้ำดื่ม และประกันภัย ต้องจ่ายค่าเข้าสระมรกตและน้ำตกร้อนเพิ่ม ก่อนจองให้ตรวจสอบกับ Klook ว่ารับส่งที่โรงแรมของคุณในกระบี่หรืออ่าวนางหรือไม่ และนัดรับกี่โมง',
+  safety: 'บันไดขึ้นยอดเขาสูงชัน หากการขึ้นเขาเสี่ยงต่อสุขภาพ ให้ชมวัดด้านล่าง ไม่รับประกันว่าเส้นทางจะไม่มีขั้นบันได หากต้องการทางสำหรับรถเข็นควรสอบถามผู้จัดทัวร์ก่อนจอง ห้ามให้อาหารลิงหรือปีนราวกั้น',
+  action: 'ดูราคาทัวร์หนึ่งวันที่ Klook',
+  disclosure: 'หากจองผ่านลิงก์นี้ เว็บไซต์อาจได้รับค่าคอมมิชชัน',
+  self: 'คำแนะนำด้านล่างสำหรับผู้ที่เดินทางเอง ลำดับการเดินทางของทัวร์ขึ้นอยู่กับผู้จัด'
+} : {
+  title: 'Tiger Cave Temple, Emerald Pool and the hot springs in one day',
+  choice: 'General temple entry is free. If the summit is your priority, visit independently and allow time for the return climb. The paid day tour on Klook stops at the temple for about an hour, so reaching the summit is not guaranteed.',
+  details: 'The nine-hour tour (08:00–17:00) includes transport, an English-speaking guide, lunch, drinking water and insurance. Emerald Pool and hot spring admission cost extra. Check your Krabi or Ao Nang hotel’s pickup eligibility and meeting time on Klook before booking.',
+  safety: 'The summit stairs are steep. Stay at the base if climbing poses a health risk. Step-free access is not guaranteed. Ask the operator about accessibility before booking. Never feed monkeys or climb railings.',
+  action: 'Check day tour prices on Klook',
+  disclosure: 'We may earn a commission if you book through this link.',
+  self: 'The guide below is for independent visits. The tour operator sets the order of stops.'
+};
+---
+<aside class="container">
+  <div class="tour card card-pad">
+    <h2>{copy.title}</h2>
+    <p>{copy.choice}</p>
+    <p>{copy.details}</p>
+    <p>{copy.safety}</p>
+    <a href="https://affiliate.klook.com/redirect?aid=151315&amp;aff_adid=1723700&amp;k_site=https%3A%2F%2Fwww.klook.com%2Factivity%2F1454-tiger-cave-emerald-pool-jungle-tour-krabi%2F" rel="sponsored noopener noreferrer" target="_blank" aria-describedby="tour-disclosure">{copy.action}</a>
+    <p id="tour-disclosure">{copy.disclosure}</p>
+    <p>{copy.self}</p>
+  </div>
+</aside>
+<style>
+  .tour { margin-top: 1.5rem; padding: clamp(16px, 4vw, 32px); overflow-wrap: anywhere; line-height: 1.7; }
+  .tour h2 { color: var(--heading); font: 700 1.4rem/1.4 var(--font-display); }
+  .tour p { margin: .8rem 0; }
+  .tour a { display: inline-flex; box-sizing: border-box; width: min(100%, 320px); min-height: 64px; padding: 12px 16px; align-items: center; justify-content: center; background: #075747; color: white; font-size: 18px; font-weight: 700; line-height: 1.4; border-radius: var(--radius); text-decoration: none; text-align: center; }
+  .tour a:hover { background: #043d32; }
+  .tour a:focus-visible { outline: 3px solid currentColor; outline-offset: 1px; box-shadow: 0 0 0 7px #075747; }
+  #tour-disclosure { font-size: .95rem; margin-top: .5rem; }
+  @media (max-width: 560px) { .tour a { width: 100%; } }
+</style>
